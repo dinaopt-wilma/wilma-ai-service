@@ -140,7 +140,7 @@ func (s *RabbitMQService) handleMessage(ctx context.Context, msg amqp.Delivery) 
 		if replyTo != "" {
 			s.sendReply(correlationID, replyTo, fmt.Sprintf("ERROR: Invalid message format: %v", err))
 		}
-		msg.Ack(false)
+		_ = msg.Ack(false)
 		return
 	}
 
@@ -156,7 +156,7 @@ func (s *RabbitMQService) handleMessage(ctx context.Context, msg amqp.Delivery) 
 		s.sendReply(correlationID, replyTo, response)
 	}
 
-	msg.Ack(false)
+	_ = msg.Ack(false)
 }
 
 // sendReply sends the response back to the reply queue.

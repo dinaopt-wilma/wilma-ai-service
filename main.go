@@ -69,10 +69,6 @@ func createProvider(cfg *config.Config) service.LLMProvider {
 		return providers.NewOpenAIProvider(cfg.ProviderAPIKey, cfg.ProviderBaseURL, cfg.ProviderModel)
 	case config.ProviderOllama:
 		return providers.NewOllamaProvider(cfg.ProviderBaseURL, cfg.ProviderModel)
-	case config.ProviderGemini:
-		return providers.NewGeminiProvider(cfg.ProviderAPIKey, cfg.ProviderModel)
-	case config.ProviderAnthropic:
-		return providers.NewAnthropicProvider(cfg.ProviderAPIKey, cfg.ProviderModel)
 	default:
 		log.Fatalf("Unknown provider type: %s", cfg.ProviderType)
 		return nil

@@ -2,16 +2,16 @@ package config
 
 import (
 	"fmt"
+	"log"
 	"os"
+	"strconv"
 )
 
 type ProviderType string
 
 const (
-	ProviderOpenAI    ProviderType = "openai"
-	ProviderOllama    ProviderType = "ollama"
-	ProviderGemini    ProviderType = "gemini"
-	ProviderAnthropic ProviderType = "anthropic"
+	ProviderOpenAI ProviderType = "openai"
+	ProviderOllama ProviderType = "ollama"
 )
 
 type Config struct {
@@ -53,10 +53,8 @@ func (c *Config) Validate() error {
 	}
 
 	validProviders := map[ProviderType]bool{
-		ProviderOpenAI:    true,
-		ProviderOllama:    true,
-		ProviderGemini:    true,
-		ProviderAnthropic: true,
+		ProviderOpenAI: true,
+		ProviderOllama: true,
 	}
 	if !validProviders[c.ProviderType] {
 		return fmt.Errorf("invalid PROVIDER_TYPE: %s", c.ProviderType)
@@ -77,10 +75,16 @@ func getEnv(key, defaultVal string) string {
 }
 
 func getEnvInt(key string, defaultVal int) int {
-	if val := os.Getenv(key); val != "" {
-		var result int
-		fmt.Sscanf(val, "%d", &result)
-		return result
+	val := os.Getenv(key)
+	if val == "" {
+		return defaultVal
 	}
-	return defaultVal
+
+	result, err := strconv.Atoi(val)
+	if err != nil {
+		log.Printf("Warning: invalid integer value for %s: %q, using default %d", key, val, defaultVal)
+		return defaultVal
+	}
+
+	return result
 }
