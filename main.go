@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"gitlab.w-hs.de/softwaretechnik/esg-reporting/ai-service/config"
 	"gitlab.w-hs.de/softwaretechnik/esg-reporting/ai-service/service"
@@ -55,7 +56,7 @@ func main() {
 
 	log.Printf("Starting AI service with provider: %s", cfg.ProviderType)
 
-	if err := rabbitMQ.Start(ctx); err != nil && err != context.Canceled {
+	if err := rabbitMQ.Start(ctx); err != nil && !errors.Is(err, context.Canceled) {
 		log.Fatalf("Service error: %v", err)
 	}
 

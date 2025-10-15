@@ -2,6 +2,7 @@ package config
 
 import (
 	"fmt"
+	"github.com/joho/godotenv"
 	"log"
 	"os"
 	"strconv"
@@ -26,6 +27,12 @@ type Config struct {
 
 // Load reads configuration from environment variables.
 func Load() (*Config, error) {
+	err := godotenv.Load()
+
+	if err != nil {
+		log.Printf("Error loading .env file")
+	}
+
 	cfg := &Config{
 		RabbitMQURL:      getEnv("RABBITMQ_URL", "amqp://guest:guest@localhost:5672/"),
 		RabbitMQQueue:    getEnv("RABBITMQ_QUEUE", "ai_prompts"),
