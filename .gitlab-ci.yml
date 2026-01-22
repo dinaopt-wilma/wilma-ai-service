@@ -30,7 +30,7 @@ build:
 deploy:
   stage: deploy
   only:
-    - dev
+    - main
   image: alpine/ansible
   before_script:
     - apk add --no-cache openssh-client
