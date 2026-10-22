@@ -1,14 +1,43 @@
-# AI Service
+# Wilma AI Service
 
 ```
-    _    ___       ____                  _          
-   / \  |_ _|     / ___|  ___ _ ____   _(_) ___ ___ 
-  / _ \  | |_____\___ \ / _ \ '__\ \ / / |/ __/ _ \
- / ___ \ | |_____|___) |  __/ |   \ V /| | (_|  __/
-/_/   \_\___|    |____/ \___|_|    \_/ |_|\___\___|
+__        ___ _
+\ \      / (_) |_ __ ___   __ _
+ \ \ /\ / /| | | '_ ` _ \ / _` |
+  \ V  V / | | | | | | | | (_| |
+   \_/\_/  |_|_|_| |_| |_|\__,_|
+    _    ___     ____                  _
+   / \  |_ _|   / ___|  ___ _ ____   _(_) ___ ___
+  / _ \  | |____\___ \ / _ \ '__\ \ / / |/ __/ _ \
+ / ___ \ | |_____|__) |  __/ |   \ V /| | (_|  __/
+/_/   \_\___|   |____/ \___|_|    \_/ |_|\___\___|
 ```
 
-An AI-Service created for Wilma.
+This is the Wilma AI Service, ready to assist!
+
+> **Maintenance status:** This repository is no longer actively maintained.
+
+Funded by the European Union and the State of North Rhine-Westphalia
+(EFRE/JTF NRW 2021–2027). See [Funding notice](#funding-notice) for details.
+
+Part of **Wilma**, a tool for conducting double materiality assessment and acting on
+the results. Wilma helps organisations identify the sustainability topics that
+matter most to them, in a participatory way, for ESRS reporting and voluntary
+reports according to the voluntary standard (VS) alike.
+
+This repo holds the optional AI assistance of Wilma. It answers prompts received via RabbitMQ using an OpenAI-compatible API or Ollama.
+
+If you just want to run Wilma, the [`bootstrap`](https://github.com/dinaopt/bootstrap) repo sets up the whole stack.
+
+## The Wilma stack
+
+| Repo | Purpose |
+|------|---------|
+| [`bootstrap`](https://github.com/dinaopt/bootstrap) | Automated setup of the whole stack — start here |
+| [`wilma`](https://github.com/dinaopt/wilma) | Web interface |
+| [`wilma-backend`](https://github.com/dinaopt/wilma-backend) | API and data layer |
+| [`ai-service`](https://github.com/dinaopt/ai-service) | Optional AI assistance (this repo) |
+| [`lexservice`](https://github.com/dinaopt/lexservice) | Lexicon and definition lookup |
 
 ## Setup
 
@@ -20,7 +49,7 @@ Run
 go mod tidy
 ```
 
-to install the required dependencies
+to install the required dependencies.
 
 ## Development
 
@@ -96,5 +125,45 @@ RABBITMQ_QUEUE=ai_prompts
 ## How to use
 
 This service is meant to be used in conjunction with [RabbitMQ](https://www.rabbitmq.com/).
+It consumes requests from the queue set in `RABBITMQ_QUEUE`.
 
-The communication should be structured as follows:
+The communication is structured as follows:
+
+- **Request:** the message body is a JSON array of chat messages, each with a
+  `role` and a `content`, e.g.
+  `[{"role": "user", "content": "Explain double materiality."}]`.
+  Set `reply_to` to the queue that should receive the answer and
+  `correlation_id` to match the answer to the request.
+- **Response:** the generated text is sent as plain text to the `reply_to`
+  queue with the same `correlation_id`. If the request cannot be parsed or the
+  provider fails, the response starts with `ERROR:`.
+
+The message structure is defined in [service/structs.go](service/structs.go).
+
+## Authors
+Wilma was developed at Westfälische Hochschule in the research project DiNaOpt4KMU by: 
+- Agnes Widera
+- Calvin Hünting
+- Yannik Knist
+
+## Licence
+
+Copyright © 2024–2027, Westfälische Hochschule; Neidenburger Straße 43,
+45897 Gelsenkirchen.
+
+Licensed under the EUPL, Version 1.2 or – as soon as approved by the European
+Commission – subsequent versions of the EUPL (the "Licence").
+
+## Funding notice
+
+<img src="docs/funding.png" alt="Kofinanziert von der Europäischen Union / Ministerium für Wirtschaft, Industrie, Klimaschutz und Energie des Landes Nordrhein-Westfalen" width="600">
+
+This research project is supported and co-funded by the European Union and the
+State of North Rhine-Westphalia through the "Regio.NRW – Transformation" funding
+programme under the EFRE/JTF Programme NRW 2021–2027 (funding reference
+EFRE-20600012).
+
+Dieses Forschungsprojekt wird im Rahmen des Förderprogramms „Regio.NRW –
+Transformation" des EFRE/JTF-Programms NRW 2021–2027 (Förderkennzeichen
+EFRE-20600012) von der Europäischen Union und dem Land Nordrhein-Westfalen
+unterstützt und kofinanziert.
