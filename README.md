@@ -15,7 +15,7 @@ __        ___ _
 
 This is the Wilma AI Service, ready to assist!
 
-> **Maintenance status:** This repository is no longer actively maintained.
+> **Maintenance status:** This repository is no longer actively maintained. Last updated in October 2026.
 
 Funded by the European Union and the State of North Rhine-Westphalia
 (EFRE/JTF NRW 2021–2027). See [Funding notice](#funding-notice) for details.
@@ -141,7 +141,7 @@ The communication is structured as follows:
 The message structure is defined in [service/structs.go](service/structs.go).
 
 ## Authors
-Wilma was developed at Westfälische Hochschule in the research project DiNaOpt4KMU by: 
+Wilma was developed at the Westphalian University of Applied Sciences in the research project DiNaOpt4KMU by: 
 - Agnes Widera
 - Calvin Hünting
 - Yannik Knist
