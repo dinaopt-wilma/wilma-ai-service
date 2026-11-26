@@ -15,7 +15,7 @@ __        ___ _
 
 This is the Wilma AI Service, ready to assist!
 
-> **Maintenance status:** This repository is no longer actively maintained. Last updated in October 2026.
+> **Maintenance status:** This repository is no longer actively maintained. Last updated in November 2026.
 
 Funded by the European Union and the State of North Rhine-Westphalia
 (EFRE/JTF NRW 2021–2027). See [Funding notice](#funding-notice) for details.
@@ -27,17 +27,17 @@ reports according to the voluntary standard (VS) alike.
 
 This repo holds the optional AI assistance of Wilma. It answers prompts received via RabbitMQ using an OpenAI-compatible API or Ollama.
 
-If you just want to run Wilma, the [`bootstrap`](https://github.com/dinaopt/bootstrap) repo sets up the whole stack.
+If you just want to run Wilma, the [`wilma-bootstrap`](https://github.com/dinaopt-wilma/wilma-bootstrap) repo sets up the whole stack.
 
 ## The Wilma stack
 
 | Repo | Purpose |
 |------|---------|
-| [`bootstrap`](https://github.com/dinaopt-wilma/bootstrap) | Automated setup of the whole stack — start here |
-| [`wilma`](https://github.com/dinaopt-wilma/wilma) | Web interface |
+| [`wilma-bootstrap`](https://github.com/dinaopt-wilma/wilma-bootstrap) | Automated setup of the whole stack — start here |
+| [`wilma-frontend`](https://github.com/dinaopt-wilma/wilma-frontend) | Web interface |
 | [`wilma-backend`](https://github.com/dinaopt-wilma/wilma-backend) | API and data layer |
-| [`ai-service`](https://github.com/dinaopt-wilma/ai-service) | Optional AI assistance (this repo) |
-| [`lexservice`](https://github.com/dinaopt-wilma/lexservice) | Lexicon and definition lookup |
+| [`wilma-ai-service`](https://github.com/dinaopt-wilma/wilma-ai-service) | Optional AI assistance (this repo) |
+| [`wilma-lexservice`](https://github.com/dinaopt-wilma/wilma-lexservice) | Lexicon and definition lookup |
 
 ## Setup
 
@@ -92,7 +92,7 @@ sudo docker run --rm -it \
   --network host \
   -e PROVIDER_TYPE=openai \
   -e PROVIDER_BASE_URL=https://api.openai.com/v1 \
-  -e PROVIDER_MODEL=gpt-4-turbo \
+  -e PROVIDER_MODEL=gpt-5.6-terra \
   -e PROVIDER_API_KEY=sk-your-openai-api-key \
   -e RABBITMQ_URL=amqp://admin:admin@127.0.0.1:5672/ \
   -e RABBITMQ_QUEUE=ai_prompts \
@@ -116,7 +116,7 @@ RABBITMQ_QUEUE=ai_prompts
 ```bash
 PROVIDER_TYPE=openai
 PROVIDER_BASE_URL=https://api.openai.com/v1
-PROVIDER_MODEL=gpt-4-turbo
+PROVIDER_MODEL=gpt-5.6-terra
 PROVIDER_API_KEY=sk-your-openai-api-key
 RABBITMQ_URL=amqp://admin:admin@127.0.0.1:5672/
 RABBITMQ_QUEUE=ai_prompts

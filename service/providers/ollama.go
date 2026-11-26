@@ -5,7 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"gitlab.w-hs.de/softwaretechnik/esg-reporting/ai-service/service"
+	"github.com/dinaopt-wilma/wilma-ai-service/service"
 	"io"
 	"net/http"
 )

@@ -1,4 +1,4 @@
-module gitlab.w-hs.de/softwaretechnik/esg-reporting/ai-service
+module github.com/dinaopt-wilma/wilma-ai-service
 
 go 1.24.2
 

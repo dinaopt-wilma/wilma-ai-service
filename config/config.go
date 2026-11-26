@@ -39,7 +39,7 @@ func Load() (*Config, error) {
 		ProviderType:     ProviderType(getEnv("PROVIDER_TYPE", "openai")),
 		ProviderAPIKey:   getEnv("PROVIDER_API_KEY", ""),
 		ProviderBaseURL:  getEnv("PROVIDER_BASE_URL", ""),
-		ProviderModel:    getEnv("PROVIDER_MODEL", "gpt-3.5-turbo"),
+		ProviderModel:    getEnv("PROVIDER_MODEL", "gpt-5.6-terra"),
 		ReconnectDelayMS: getEnvInt("RECONNECT_DELAY_MS", 5000),
 	}
 

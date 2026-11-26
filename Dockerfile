@@ -14,7 +14,7 @@ ENV RABBITMQ_URL=amqp://guest:guest@172.17.0.1:5672/
 ENV RABBITMQ_QUEUE=ai_prompts
 
 ENV PROVIDER_TYPE=openai
-ENV PROVIDER_MODEL=gpt-5-mini-2025-08-07
+ENV PROVIDER_MODEL=gpt-5.6-terra
 
 WORKDIR /root
 
